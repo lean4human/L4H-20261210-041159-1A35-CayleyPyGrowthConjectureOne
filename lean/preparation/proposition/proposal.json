@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $T_n$ for the set of all transpositions of $\\{0,\\ldots,n-1\\}$.",
+      "id": "transpositions",
+      "lean_fragment": "def CayleyPyGrowthConjectureOne.transpositions (n : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  {g | g.IsSwap}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n$ is a perfect square, take all products of at most three elements of $T_n$, including the empty product. At every other size, take $T_n$.",
+      "id": "square_split",
+      "lean_fragment": "def CayleyPyGrowthConjectureOne.tripleProducts (n : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  {g | ∃ l : List (Equiv.Perm (Fin n)),\n    l.length ≤ 3 ∧ (∀ t ∈ l, t.IsSwap) ∧ l.prod = g}\n\ndef CayleyPyGrowthConjectureOne.generators (n : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  if IsSquare n then CayleyPyGrowthConjectureOne.tripleProducts n\n  else CayleyPyGrowthConjectureOne.transpositions n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each graph the vertices are all permutations in $S_n$. Distinct vertices $g$ and $gt$ are adjacent for every chosen generator $t$. Both sets are inverse-closed and generate $S_n$.",
+      "id": "cayley_graph",
+      "lean_fragment": "(SimpleGraph.mulCayley (CayleyPyGrowthConjectureOne.generators n)).diam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the generator family below, let $D(n)$ be the diameter of the undirected Cayley graph on $S_n$.",
+      "id": "diameter",
+      "lean_fragment": "noncomputable def CayleyPyGrowthConjectureOne.diameter (n : ℕ) : ℚ :=\n  (SimpleGraph.mulCayley (CayleyPyGrowthConjectureOne.generators n)).diam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $D(n)$ eventually a quasipolynomial with constituents of degree at most two? That is, do there exist a positive integer $p$, a natural-number threshold $N$, and polynomials $P_0,\\ldots,P_{p-1}\\in\\mathbb Q[X]$ of degree at most two",
+      "id": "period_and_degree",
+      "lean_fragment": "∃ p : ℕ, 0 < p ∧ ∃ P : ℕ → Polynomial ℚ, ∃ N : ℕ,\n    (∀ i : ℕ, i < p → (P i).natDegree ≤ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $D(n)=P_{n\\bmod p}(n)$ for every natural number $n\\ge N$?",
+      "id": "eventual_equality",
+      "lean_fragment": "∀ n : ℕ, N ≤ n →\n      CayleyPyGrowthConjectureOne.diameter n = (P (n % p)).eval (n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b3cfc5d746cc675b961933a6fbabcabef8a7ad9",
+  "reading": {
+    "en": {
+      "contribution": "The target isolates an explicitly enumerable square-dependent family and asks whether its undirected diameter eventually agrees with degree-at-most-two constituents.",
+      "credit": "Chervov et al. pose Conjecture 1 in arXiv:2509.19162v2, §3.2, page 14. TrureTuring constructs the square-dependent family and proves the separate refutation in CayleyGrowth.cayleyPy_conjecture1_refuted.",
+      "motivation": "Chervov et al. ask whether efficiently generated symmetric-group Cayley graphs have exact eventual diameter formulas on residue classes.",
+      "statement": "For the generator family below, let $D(n)$ be the diameter of the undirected Cayley graph on $S_n$. Is $D(n)$ eventually a quasipolynomial with constituents of degree at most two? That is, do there exist a positive integer $p$, a natural-number threshold $N$, and polynomials $P_0,\\ldots,P_{p-1}\\in\\mathbb Q[X]$ of degree at most two such that $D(n)=P_{n\\bmod p}(n)$ for every natural number $n\\ge N$?",
+      "title": "CayleyPy Growth Conjecture 1 for a square-dependent transposition family"
+    },
+    "zh": {
+      "contribution": "本题固定一个按置换的位置数是否为完全平方数选取生成元的族，并登记其无向直径是否最终由次数至多为二的分支多项式给出。该族可显式枚举。",
+      "credit": "原猜想由 Chervov 等人在 arXiv:2509.19162v2 第 3.2 节第 14 页提出。TrureTuring 构造这个按平方数选取生成元的族并在固定声明中给出否证。",
+      "motivation": "Chervov 等人问，对于能高效给出生成元的对称群凯莱图，其直径能否在每个剩余类上从某一阈值起由多项式精确给出。",
+      "statement": "设 $D(n)$ 为下述生成元族在 $S_n$ 上给出的无向凯莱图的直径。$D(n)$ 是否最终为各分支次数至多为二的拟多项式？也就是说，是否存在正整数 $p$、自然数阈值 $N$ 和次数至多为二的多项式 $P_0,\\ldots,P_{p-1}\\in\\mathbb Q[X]$，使得对每个自然数 $n\\ge N$ 都有 $D(n)=P_{n\\bmod p}(n)$？",
+      "title": "CayleyPy Growth 猜想 1 的特例：按平方数选取换位生成元"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041159-1A35-CayleyPyGrowthConjectureOne",
+  "review_scope": {
+    "boundary_cases": "Zero and one have a singleton permutation group. At square sizes the empty product is the identity and contributes no simple edge. Period one and n equal to the threshold are allowed.",
+    "correspondence": {
+      "conclusion": "A positive natural period and a uniform natural threshold are sought, with rational coefficients and degree at most two on the active residue classes. The equality must hold for every size from that threshold on.",
+      "correspondence": "The manuscript’s vertices, generator rule, shortest-path diameter, coefficient domain, period, degree bound and eventual equality each have a literal anchor in the frozen Lean definition.",
+      "definitions": "The frozen swaps are IsSwap permutations of Fin n. Lists of length at most three give the square branch, and the nonsquare branch takes all swaps. The undirected graph is SimpleGraph.mulCayley.",
+      "hypotheses": "The two generator sets are inverse-closed and generate S_n. The source-level output condition follows by testing whether n is square and enumerating, composing and deduplicating lists of length at most three.",
+      "reviewer": "site-review-upJV7DTZSbok4UkrnPZMGCD140Wy8oXRiINKf01FbUk",
+      "scope": "The target is the positive claim for the specified undirected symmetric-group family. The source separately mentions an equal-leading-term strengthening, alternating groups, a marked-element word metric and a natural-involution restriction.",
+      "source_statement": "Section 3.2, Conjecture 1, page 14 of arXiv:2509.19162v2 asks for eventual quadratic or linear quasipolynomial diameter for polynomial-time generator families of S_n or A_n. The frozen manuscript specifies a single S_n family."
+    },
+    "dependencies": "The frozen target imports Mathlib. The fixed TrureTuring module supplies the separate disproof. The archive explains polynomial-time enumeration in the convention of §3.2.",
+    "domains": "Sizes, residue indices, threshold and period are natural numbers. Vertices are all permutations of Fin n and polynomial evaluation and diameter comparison take place in ℚ.",
+    "nonvacuity": "Every selected set generates its entire finite symmetric group. For any positive period and threshold, every residue class is tested at arbitrarily large natural sizes.",
+    "preparer": "site-publication-1b3cfc5d746cc675b961933a6fbabcabef8a7ad9",
+    "reviewer": "site-review-upJV7DTZSbok4UkrnPZMGCD140Wy8oXRiINKf01FbUk",
+    "source_sha256": "fc463278238fc150c54001183e7d906e9d9233f47c91950bdf6307d60b686af9",
+    "target_digest": "9424b71232e9850c4bade868506b98ee68445ee3fb306ba198ca9f78a03ee41b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Chervov",
+      "D. Fedoriaka",
+      "E. V. Konstantinova",
+      "A. Naumov",
+      "I. Kiselev",
+      "A. Sheveleva",
+      "I. Koltsov",
+      "S. Lytkin",
+      "A. Smolensky",
+      "A. Soibelman",
+      "F. Levkovich-Maslyuk",
+      "R. Grimov",
+      "D. Volovich",
+      "A. Isakov",
+      "A. Kostin",
+      "M. Litvinov",
+      "N. Vilkin-Krom",
+      "A. Bidzhiev",
+      "A. Krasnyi",
+      "M. Evseev",
+      "E. Geraseva",
+      "L. Grunwald",
+      "S. Galkin",
+      "E. Koldunov",
+      "S. Diner",
+      "A. Chevychelov",
+      "E. Kudasheva",
+      "A. Sychev",
+      "A. Kravchenko",
+      "Z. Kogan",
+      "A. Natyrova",
+      "L. Shishina",
+      "L. Cheldieva",
+      "V. Zamkovoy",
+      "D. Kovalenko",
+      "O. Papulov",
+      "S. Kudashev",
+      "D. Shiltsov",
+      "R. Turtayev",
+      "O. Nikitina",
+      "D. Mamayeva",
+      "S. A. Nikolenko",
+      "M. Obozov",
+      "A. Titarenko",
+      "A. Dolgorukova",
+      "A. Aparnev",
+      "O. Debeaupuis",
+      "Simo Alami C.",
+      "H. Isambert"
+    ],
+    "locator": "§3.2, Conjecture 1, PDF and printed p. 14, the eventual linear or quadratic diameter claim for polynomial-time generator families. This target fixes the square-dependent transposition family on the symmetric groups.",
+    "path": "README.md",
+    "prior_credit": "Chervov et al. pose the conjecture for every polynomial-time generator family on the symmetric or alternating groups. TrureTuring formally refutes eventual quasipolynomiality of any degree for the family fixed here. The associated archive gives the polynomial-time output argument by testing whether the size is a square and enumerating products of at most three transpositions. This family thus gives a counterexample to the unrestricted conjecture.",
+    "revision": "1b3cfc5d746cc675b961933a6fbabcabef8a7ad9",
+    "sha256": "fc463278238fc150c54001183e7d906e9d9233f47c91950bdf6307d60b686af9"
+  },
+  "source_digest": "fc463278238fc150c54001183e7d906e9d9233f47c91950bdf6307d60b686af9",
+  "sources": {
+    "README.md": {
+      "sha256": "fc463278238fc150c54001183e7d906e9d9233f47c91950bdf6307d60b686af9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef CayleyPyGrowthConjectureOne.transpositions (n : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  {g | g.IsSwap}\n\n/-- At most three transpositions, including the empty product. -/\ndef CayleyPyGrowthConjectureOne.tripleProducts (n : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  {g | ∃ l : List (Equiv.Perm (Fin n)),\n    l.length ≤ 3 ∧ (∀ t ∈ l, t.IsSwap) ∧ l.prod = g}\n\ndef CayleyPyGrowthConjectureOne.generators (n : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  if IsSquare n then CayleyPyGrowthConjectureOne.tripleProducts n\n  else CayleyPyGrowthConjectureOne.transpositions n\n\nnoncomputable def CayleyPyGrowthConjectureOne.diameter (n : ℕ) : ℚ :=\n  (SimpleGraph.mulCayley (CayleyPyGrowthConjectureOne.generators n)).diam\n\n/-- The degree-two bound for the diameter constituents of this generator family. -/\ndef wishpool_target_prop : Prop :=\n  ∃ p : ℕ, 0 < p ∧ ∃ P : ℕ → Polynomial ℚ, ∃ N : ℕ,\n    (∀ i : ℕ, i < p → (P i).natDegree ≤ 2) ∧\n    ∀ n : ℕ, N ≤ n →\n      CayleyPyGrowthConjectureOne.diameter n = (P (n % p)).eval (n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "9424b71232e9850c4bade868506b98ee68445ee3fb306ba198ca9f78a03ee41b"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n equal to zero or one there are no transpositions and the ambient permutation group has exactly one element.",
+      "clause": "transpositions",
+      "conclusion": "The resulting set is precisely T_n. The same set supplies the nonsquare generators and the factors for the square generators.",
+      "definitions": "Fin n indexes the positions from zero through n minus one. Equiv.Perm (Fin n) is the full symmetric group on those positions.",
+      "dependencies": "Mathlib supplies Fin n, Equiv.Perm and IsSwap. The target defines this set directly from those objects.",
+      "hypotheses": "The condition IsSwap selects permutations exchanging exactly two distinct positions, with no restriction on their locations.",
+      "nonvacuity": "For every n at least two, the swap of positions zero and one lies in T_n. The smaller position sets have a well-defined trivial group.",
+      "quantifiers": "For each natural number n the definition ranges over all permutations of Fin n and selects every swap.",
+      "scope_and_credit": "The all-transposition set is used in the fixed TrureTuring construction. Chervov et al. quantify over generator families in §3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one are squares. Their square-branch generator set consists of the identity, and the corresponding simple graphs have one vertex.",
+      "clause": "square_split",
+      "conclusion": "At each square size the selected set contains exactly the products of at most three transpositions. At each nonsquare size it is T_n.",
+      "definitions": "IsSquare n is the perfect-square condition. List.prod multiplies the listed swaps in order, and its value on the empty list is the identity.",
+      "dependencies": "The square test and operations on lists of permutations come from Mathlib. Polynomial-time explicit output follows from the archive enumeration of at most cubic many lists in the number of swaps.",
+      "hypotheses": "Each list element satisfies IsSwap. Lists allow repeated transpositions, and the complementary branch uses precisely the set of individual swaps.",
+      "nonvacuity": "Every swap has a singleton witness in the square branch. The square branch always contains the identity via the empty list.",
+      "quantifiers": "The square test is applied to each natural n. Square-branch membership requires a witness list of length zero, one, two or three.",
+      "scope_and_credit": "TrureTuring fixes this square-dependent family. The enumeration argument places its simple Cayley graphs within the polynomial-time family class of §3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product gives the identity, which cannot link distinct vertices. Omitting the identity from a generator output preserves the simple graph and its distances.",
+      "clause": "cayley_graph",
+      "conclusion": "The two sets generate the full ambient group at their respective sizes. Their inverse closure gives the undirected adjacency specified by the manuscript.",
+      "definitions": "SimpleGraph.mulCayley expresses adjacency by a generator step in either direction. For an inverse-closed set that is equivalent to a right multiplication step g to g t.",
+      "dependencies": "The graph construction uses Mathlib’s SimpleGraph.mulCayley. Inverse closure and generation follow from the explicit sets and ordinary transposition factorization.",
+      "hypotheses": "Single swaps are involutions. Reversing a witness list of swaps produces the inverse product, and both branches contain every transposition.",
+      "nonvacuity": "Transpositions generate every permutation, giving a path between any pair of vertices. At n equal to zero or one the singleton graph is connected.",
+      "quantifiers": "For each n, the ambient vertices are all elements of Equiv.Perm (Fin n). The adjacency condition ranges over distinct vertices and the chosen generators.",
+      "scope_and_credit": "The graph uses the full symmetric group at each size and matches the undirected distance interpretation of the paper’s §2.1 and §3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a singleton size the distance from the unique vertex to itself is zero, and the diameter is likewise zero.",
+      "clause": "diameter",
+      "conclusion": "The function used in the eventual equality is the graph diameter D(n) for this specific square-dependent choice of generators.",
+      "definitions": "The diameter is the maximum of the shortest-path distances, as in paper §2.1 Definition 1. Lean coerces the resulting natural-number diameter to ℚ.",
+      "dependencies": "The diameter operation and natural-number coercion use Mathlib. The input graph uses the generators fixed earlier in Target.lean.",
+      "hypotheses": "The vertex set is finite, and the presence of every transposition ensures connectedness, so all pairwise shortest-path distances are finite.",
+      "nonvacuity": "Each graph contains an identity vertex and is connected, so the maximum shortest-path distance is realized on a nonempty set of vertex pairs.",
+      "quantifiers": "The diameter is defined for every natural number n and concerns all pairs of vertices of the corresponding graph.",
+      "scope_and_credit": "Definition 1 supplies the distance statistic. §3.2 Conjecture 2 instead asks about the word metric of a specified element and has its own source coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The period p equal to one is allowed. Constant and zero polynomials satisfy the degree bound, and values P i with i at least p are unused.",
+      "clause": "period_and_degree",
+      "conclusion": "The positive proposition asks for eventual residue-class polynomial behavior with a degree bound of two on every used constituent.",
+      "definitions": "A constituent is a rational-coefficient polynomial for a residue index i with 0 ≤ i < p. P is represented by a total function on naturals.",
+      "dependencies": "Polynomial ℚ and natDegree come from Mathlib. Distinct eventual inputs in each residue class have integer diameter values, so interpolation would give rational coefficients for any real polynomial agreeing there.",
+      "hypotheses": "Positivity makes p a valid period. Every index below p has natDegree at most two, exactly the degree bound specified by the frozen question.",
+      "nonvacuity": "Every residue index below p occurs at arbitrarily large inputs. Each such polynomial is therefore constrained by infinitely many diameter values.",
+      "quantifiers": "The positive period p, family P and one natural threshold N are existentially quantified before the universal input-size assertion.",
+      "scope_and_credit": "The paper gives quadratic or linear quasipolynomials in §3.2. The frozen degree bound includes lower degrees, and the fixed refutation rules out the entire larger class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is required at n equal to N. All finitely many sizes below N are outside the equality requirement.",
+      "clause": "eventual_equality",
+      "conclusion": "The equality expresses exact eventual agreement with a constituent chosen by the residue of n, matching the positive question in the frozen README.",
+      "definitions": "Lean’s n % p is the residue in the subscript n mod p. Evaluation at the rational image of n agrees with evaluating the constituent at n.",
+      "dependencies": "The equality uses the defined rational diameter, natural remainder and Polynomial.eval. These are available from the frozen Mathlib import and local definitions.",
+      "hypotheses": "The bound N ≤ n is inclusive. With 0 < p, the selected index is always below p and its polynomial is covered by the degree condition.",
+      "nonvacuity": "The range n ≥ N is unbounded for any N, and it contains arbitrarily large members of every residue class modulo p.",
+      "quantifiers": "For every natural n at or above the same N, the proposed equality must hold with p and P already fixed.",
+      "scope_and_credit": "This equality instantiates the eventual claim of Chervov et al. for one admissible family. The fixed TrureTuring theorem supplies the opposite direction for the solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f2c31a59f081b87cacee7891f24fcf94174a56266120b0f8a7e0473c47ef90e",
+  "repository": "lean4human/L4H-20261210-041159-1A35-CayleyPyGrowthConjectureOne",
+  "reviewer_operation": "site-review-upJV7DTZSbok4UkrnPZMGCD140Wy8oXRiINKf01FbUk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README statement and assumptions are covered by the six clause anchors. They fix all transpositions, the two size-dependent branches, the inverse-closed connected graph, its diameter, the existential period and threshold with rational bounded-degree constituents, and exact equality in every required input size. The paper’s polynomial-time condition for its universal scope is met by the archived enumeration of this family. The paper’s other variants have separate coordinates. Both decoded language versions express these same conditions.",
+  "source_digest": "fc463278238fc150c54001183e7d906e9d9233f47c91950bdf6307d60b686af9",
+  "target_id": "proposition"
+}
