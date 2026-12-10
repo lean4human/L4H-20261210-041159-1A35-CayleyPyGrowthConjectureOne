@@ -9,5 +9,81 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041159-1A35-CayleyPyGrowthConjectureOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the generator family below, let $D(n)$ be the diameter of the undirected Cayley graph on $S_n$. Is $D(n)$ eventually a quasipolynomial with constituents of degree at most two? That is, do there exist a positive integer $p$, a natural-number threshold $N$, and polynomials $P_0,\\ldots,P_{p-1}\\in\\mathbb Q[X]$ of degree at most two such that $D(n)=P_{n\\bmod p}(n)$ for every natural number $n\\ge N$?",
+          "title": "CayleyPy Growth Conjecture 1 for a square-dependent transposition family",
+          "value": "The conjecture asks whether the hardest sorting distance for an efficiently generated Cayley graph has an exact eventual formula on each residue class. A single admissible family without such a formula refutes the universal claim."
+        },
+        "zh": {
+          "statement": "设 $D(n)$ 为下述生成元族在 $S_n$ 上给出的无向凯莱图的直径。$D(n)$ 是否最终为各分支次数至多为二的拟多项式？也就是说，是否存在正整数 $p$、自然数阈值 $N$ 和次数至多为二的多项式 $P_0,\\ldots,P_{p-1}\\in\\mathbb Q[X]$，使得对每个自然数 $n\\ge N$ 都有 $D(n)=P_{n\\bmod p}(n)$？",
+          "title": "CayleyPy Growth 猜想 1 的特例：按平方数选取换位生成元",
+          "value": "猜想问的是，对可高效生成的凯莱图，最坏情形的排序距离能否最终在各剩余类上用精确的多项式公式表示。只要一个满足生成条件的族没有这样的公式，全称猜想便被否证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Chervov",
+          "D. Fedoriaka",
+          "E. V. Konstantinova",
+          "A. Naumov",
+          "I. Kiselev",
+          "A. Sheveleva",
+          "I. Koltsov",
+          "S. Lytkin",
+          "A. Smolensky",
+          "A. Soibelman",
+          "F. Levkovich-Maslyuk",
+          "R. Grimov",
+          "D. Volovich",
+          "A. Isakov",
+          "A. Kostin",
+          "M. Litvinov",
+          "N. Vilkin-Krom",
+          "A. Bidzhiev",
+          "A. Krasnyi",
+          "M. Evseev",
+          "E. Geraseva",
+          "L. Grunwald",
+          "S. Galkin",
+          "E. Koldunov",
+          "S. Diner",
+          "A. Chevychelov",
+          "E. Kudasheva",
+          "A. Sychev",
+          "A. Kravchenko",
+          "Z. Kogan",
+          "A. Natyrova",
+          "L. Shishina",
+          "L. Cheldieva",
+          "V. Zamkovoy",
+          "D. Kovalenko",
+          "O. Papulov",
+          "S. Kudashev",
+          "D. Shiltsov",
+          "R. Turtayev",
+          "O. Nikitina",
+          "D. Mamayeva",
+          "S. A. Nikolenko",
+          "M. Obozov",
+          "A. Titarenko",
+          "A. Dolgorukova",
+          "A. Aparnev",
+          "O. Debeaupuis",
+          "Simo Alami C.",
+          "H. Isambert"
+        ],
+        "locator": "§3.2, Conjecture 1, PDF and printed p. 14, the eventual linear or quadratic diameter claim for polynomial-time generator families. This target fixes the square-dependent transposition family on the symmetric groups.",
+        "path": "README.md",
+        "prior_credit": "Chervov et al. pose the conjecture for every polynomial-time generator family on the symmetric or alternating groups. TrureTuring formally refutes eventual quasipolynomiality of any degree for the family fixed here. The associated archive gives the polynomial-time output argument by testing whether the size is a square and enumerating products of at most three transpositions. This family thus gives a counterexample to the unrestricted conjecture.",
+        "revision": "1b3cfc5d746cc675b961933a6fbabcabef8a7ad9",
+        "sha256": "fc463278238fc150c54001183e7d906e9d9233f47c91950bdf6307d60b686af9"
+      },
+      "state": "preparing",
+      "target_digest": "9424b71232e9850c4bade868506b98ee68445ee3fb306ba198ca9f78a03ee41b"
+    }
+  }
 }
