@@ -24,6 +24,30 @@
           "value": "猜想问的是，对可高效生成的凯莱图，最坏情形的排序距离能否最终在各剩余类上用精确的多项式公式表示。只要一个满足生成条件的族没有这样的公式，全称猜想便被否证。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and one have a singleton permutation group. At square sizes the empty product is the identity and contributes no simple edge. Period one and n equal to the threshold are allowed.",
+        "correspondence": {
+          "conclusion": "A positive natural period and a uniform natural threshold are sought, with rational coefficients and degree at most two on the active residue classes. The equality must hold for every size from that threshold on.",
+          "correspondence": "The manuscript’s vertices, generator rule, shortest-path diameter, coefficient domain, period, degree bound and eventual equality each have a literal anchor in the frozen Lean definition.",
+          "definitions": "The frozen swaps are IsSwap permutations of Fin n. Lists of length at most three give the square branch, and the nonsquare branch takes all swaps. The undirected graph is SimpleGraph.mulCayley.",
+          "hypotheses": "The two generator sets are inverse-closed and generate S_n. The source-level output condition follows by testing whether n is square and enumerating, composing and deduplicating lists of length at most three.",
+          "reviewer": "site-review-upJV7DTZSbok4UkrnPZMGCD140Wy8oXRiINKf01FbUk",
+          "scope": "The target is the positive claim for the specified undirected symmetric-group family. The source separately mentions an equal-leading-term strengthening, alternating groups, a marked-element word metric and a natural-involution restriction.",
+          "source_statement": "Section 3.2, Conjecture 1, page 14 of arXiv:2509.19162v2 asks for eventual quadratic or linear quasipolynomial diameter for polynomial-time generator families of S_n or A_n. The frozen manuscript specifies a single S_n family."
+        },
+        "dependencies": "The frozen target imports Mathlib. The fixed TrureTuring module supplies the separate disproof. The archive explains polynomial-time enumeration in the convention of §3.2.",
+        "domains": "Sizes, residue indices, threshold and period are natural numbers. Vertices are all permutations of Fin n and polynomial evaluation and diameter comparison take place in ℚ.",
+        "evidence": {
+          "audit_sha256": "f6976d58238ea929aafcffbdb9b8dd504c33e67f6e388c96d7ca2036ed820506",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f2c31a59f081b87cacee7891f24fcf94174a56266120b0f8a7e0473c47ef90e"
+        },
+        "nonvacuity": "Every selected set generates its entire finite symmetric group. For any positive period and threshold, every residue class is tested at arbitrarily large natural sizes.",
+        "preparer": "site-publication-1b3cfc5d746cc675b961933a6fbabcabef8a7ad9",
+        "reviewer": "site-review-upJV7DTZSbok4UkrnPZMGCD140Wy8oXRiINKf01FbUk",
+        "source_sha256": "fc463278238fc150c54001183e7d906e9d9233f47c91950bdf6307d60b686af9",
+        "target_digest": "9424b71232e9850c4bade868506b98ee68445ee3fb306ba198ca9f78a03ee41b"
+      },
       "source": {
         "authors": [
           "A. Chervov",
@@ -82,7 +106,7 @@
         "revision": "1b3cfc5d746cc675b961933a6fbabcabef8a7ad9",
         "sha256": "fc463278238fc150c54001183e7d906e9d9233f47c91950bdf6307d60b686af9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9424b71232e9850c4bade868506b98ee68445ee3fb306ba198ca9f78a03ee41b"
     }
   }
